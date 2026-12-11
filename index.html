@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문정서 디자인 포트폴리오</title>
+<meta name="claude:search" content="디자이너 문정서의 2026 웹 포트폴리오. 검은 우주 배경에 아스키 문자로 그린 달이 떠 있고, 스크롤할수록 달에 가까워지는 여행처럼 구성되어 있다. 달 궤도를 도는 프로젝트 태그, 달 행 출발 안내판, 소생솜생·꿀단지·알라딘 광고·해남 리브랜딩 프로젝트, 시스템 창 형태의 소개와 연락처가 있다. 레트로 터미널, 아스키 아트, 우주 여행 콘셉트의 개인 포트폴리오 사이트.">
+<style>
+/* VOICE  quiet night, playful terminal — a designer's flight log
+   IDEA   a launch from Earth to the MOON: her MOON.exe book as a mission console
+   PICTURE an ASCII moon on black that rotates, carries the projects on its orbit and grows as you scroll
+   COLOUR night #08090b, moon yellow #ffe14d, her sky #5fd4f4; each project keeps its own accent
+   TYPE   Galmuri11 pixel face for everything (bold titles), Score Board for dot-matrix English
+   LAYOUT nav with distance readout, hero orbit, departures board, work, four stations, system info, transmission */
+@font-face{font-family:'Score Board';src:url(fonts/scoreboard.woff) format('woff');font-display:swap}
+@font-face{font-family:'Galmuri11';src:url(fonts/galmuri11.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Galmuri11';src:url(fonts/galmuri11-bold.woff) format('woff');font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#08090b;--ink:#e8ecef;--soft:#9aa3ab;--dim:#5d666e;--line:#22272c;--card:#101215;--moon:#ffe14d;--sky:#5fd4f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:15px/1.85 Galmuri11,"Apple SD Gothic Neo","Noto Sans KR",ui-monospace,monospace;-webkit-font-smoothing:none;overflow-x:clip;word-break:keep-all}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.lab,.mono{font-family:Galmuri11,ui-monospace,monospace}
+.lab{font-size:13px;letter-spacing:.02em}
+h1,h2,h3{font-family:Galmuri11,monospace;font-weight:700;letter-spacing:-.01em;line-height:1.15;text-wrap:balance;margin:0}
+[hidden]{display:none!important}
+@keyframes blink{50%{opacity:0}}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+
+<style>
+#space{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 30%,#11151a 0%,#08090b 60%)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,9,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:4px;text-decoration:none;min-height:44px}
+.logo span{display:grid;place-items:center;width:20px;height:24px;border:1.5px solid var(--moon);color:var(--moon);font:13px Galmuri11,monospace}
+.logo span.d{border-radius:50%;width:14px;height:14px;align-self:center;font-size:0}
+.logo b{margin-left:10px;font:600 15px Galmuri11,monospace;color:var(--ink)}
+.nav nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:4px;font:14px Galmuri11,monospace;color:var(--soft)}
+.nav nav a::before{content:"[ ";color:var(--dim)}.nav nav a::after{content:" ]";color:var(--dim)}
+.nav nav a:hover,.nav nav a:focus-visible,.nav nav a.on{color:var(--moon);outline:none}
+.dist{font:13px Galmuri11,monospace;color:var(--sky);white-space:nowrap}
+.dist em{font-style:normal;color:var(--moon)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#ffffff0d}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--moon))}
+@media(max-width:860px){.dist{display:none}}
+@media(max-width:560px){.logo b{display:none}.nav nav a{padding:0 6px;font-size:13px}.nav nav a::before,.nav nav a::after{content:""}}
+</style>
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="문정서 포트폴리오 맨 위로"><span>m</span><span>o</span><span>o</span><span>n</span><span class="d">.</span><b>문정서</b></a>
+    <div class="dist" aria-live="off">EARTH ▸ MOON · 남은 거리 <em id="dist">384,400</em> km</div>
+    <nav aria-label="주요 메뉴"><a href="#board">Board</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="prog" aria-hidden="true"><i></i></div>
+  </div>
+</header>
+
+<style>
+.hero{min-height:calc(100svh - 64px);display:grid;align-items:center;padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+.dots{width:100%;max-width:560px;fill:var(--moon);display:block;margin:16px 0 28px;cursor:pointer;filter:drop-shadow(0 0 10px rgba(255,225,77,.35))}
+.dots:focus-visible{outline:2px dashed var(--moon);outline-offset:8px}
+.dots circle{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.6,.5,1),fill .3s}
+.js .dots circle{transform:scale(0)}.js .dots.on circle{transform:scale(1)}
+.dots circle.hot{fill:#fff}
+.hero .lab{color:var(--sky)}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.14;margin:0 0 20px}
+.hero h1 .orb{display:block;font:400 clamp(18px,2vw,24px)/1 'Score Board',monospace;color:var(--sky);letter-spacing:.08em;margin-bottom:14px}
+.hero h1 em{font-style:normal;position:relative;padding:0 .14em;border-radius:0;background:linear-gradient(var(--moon),var(--moon)) no-repeat 0 100%/0% 14%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 em.lit{animation:drag 1.25s cubic-bezier(.6,0,.25,1) forwards}
+.hero h1 em.lit::after{content:"";position:absolute;right:-.08em;top:.08em;bottom:.08em;width:.09em;background:var(--moon);animation:caret 1.25s steps(1) forwards,blink .9s steps(1) 1.25s 3}
+@keyframes drag{0%{background-size:0% 14%;color:var(--ink)}58%{background-size:100% 14%;color:var(--ink)}72%{color:var(--ink)}100%{background-size:100% 100%;color:#0b0c0e}}
+@keyframes caret{0%{opacity:0}58%{opacity:1}100%{opacity:1}}
+html:not(.js) .hero h1 em{background-size:100% 100%;color:#0b0c0e}
+@media (prefers-reduced-motion:reduce){.hero h1 em.lit{background-size:100% 100%;color:#0b0c0e}}
+.hero p{font-size:17px;color:#c3cad0;max-width:34em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;font:15px Galmuri11,monospace;text-decoration:none;border:1.5px solid var(--moon);color:var(--moon);box-shadow:4px 4px 0 var(--moon);transition:transform .08s,box-shadow .08s,background .2s,color .2s}
+.btn.solid{background:var(--moon);color:#0b0c0e}
+.btn:hover{background:var(--moon);color:#0b0c0e}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0}
+.btn:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+.hero .tip{margin:44px 0 0;font:12px Galmuri11,monospace;color:var(--dim)}
+.orbit{position:relative;aspect-ratio:1;width:100%;max-width:680px;justify-self:center}
+html:not(.js) .orbit::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c8,#c9b24a 60%,#3b3412)}
+.tag{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font:12px Galmuri11,monospace;text-decoration:none;color:#0b0c0e;background:var(--ac);border:1.5px solid #0b0c0e;box-shadow:3px 3px 0 #000;white-space:nowrap;will-change:transform,opacity}
+.tag:hover,.tag:focus-visible{outline:2px solid var(--moon);outline-offset:2px;z-index:5}
+html:not(.js) .tag{position:static;margin:4px}
+.launch{all:unset;box-sizing:border-box;cursor:pointer;margin-top:30px;display:inline-flex;align-items:end;gap:16px;padding:12px 18px 12px 12px;border:1.5px dashed rgba(255,225,77,.55);font:12px Galmuri11,monospace;color:var(--soft);animation:beacon 2.2s ease-in-out infinite;transition:transform .15s,border-color .2s}
+.launch:hover{transform:translateY(-3px);border-color:var(--moon);border-style:solid}
+.launch:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+@keyframes beacon{0%,100%{box-shadow:0 0 10px rgba(255,225,77,.12),inset 0 0 8px rgba(255,225,77,.05)}50%{box-shadow:0 0 0 5px rgba(255,225,77,.07),0 0 34px rgba(255,225,77,.5),inset 0 0 14px rgba(255,225,77,.12)}}
+.sig{display:grid;gap:4px;padding-bottom:4px}.sig b{font-weight:700;color:#ff6b5a;animation:blink 1s steps(1) infinite}
+.rocket{display:block;margin:0;font:12px/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--moon);white-space:pre;text-shadow:0 0 6px rgba(255,225,77,.9),0 0 16px rgba(255,225,77,.5)}
+.rocket .flm{color:#ff8a3d;text-shadow:0 0 8px rgba(255,120,40,.9)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:460px}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="lab">2026 DESIGN PORTFOLIO · JEONGSEO</div>
+      <svg class="dots" viewBox="0 0 530 70" role="button" tabindex="0" aria-label="PORTFOLIO — 눌러서 단어 바꾸기"><circle cx="5" cy="5" r="3.6"/><circle cx="15" cy="5" r="3.6"/><circle cx="25" cy="5" r="3.6"/><circle cx="35" cy="5" r="3.6"/><circle cx="5" cy="15" r="3.6"/><circle cx="45" cy="15" r="3.6"/><circle cx="5" cy="25" r="3.6"/><circle cx="45" cy="25" r="3.6"/><circle cx="5" cy="35" r="3.6"/><circle cx="15" cy="35" r="3.6"/><circle cx="25" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/><circle cx="5" cy="45" r="3.6"/><circle cx="5" cy="55" r="3.6"/><circle cx="5" cy="65" r="3.6"/><circle cx="75" cy="5" r="3.6"/><circle cx="85" cy="5" r="3.6"/><circle cx="95" cy="5" r="3.6"/><circle cx="65" cy="15" r="3.6"/><circle cx="105" cy="15" r="3.6"/><circle cx="65" cy="25" r="3.6"/><circle cx="105" cy="25" r="3.6"/><circle cx="65" cy="35" r="3.6"/><circle cx="105" cy="35" r="3.6"/><circle cx="65" cy="45" r="3.6"/><circle cx="105" cy="45" r="3.6"/><circle cx="65" cy="55" r="3.6"/><circle cx="105" cy="55" r="3.6"/><circle cx="75" cy="65" r="3.6"/><circle cx="85" cy="65" r="3.6"/><circle cx="95" cy="65" r="3.6"/><circle cx="125" cy="5" r="3.6"/><circle cx="135" cy="5" r="3.6"/><circle cx="145" cy="5" r="3.6"/><circle cx="155" cy="5" r="3.6"/><circle cx="125" cy="15" r="3.6"/><circle cx="165" cy="15" r="3.6"/><circle cx="125" cy="25" r="3.6"/><circle cx="165" cy="25" r="3.6"/><circle cx="125" cy="35" r="3.6"/><circle cx="135" cy="35" r="3.6"/><circle cx="145" cy="35" r="3.6"/><circle cx="155" cy="35" r="3.6"/><circle cx="125" cy="45" r="3.6"/><circle cx="145" cy="45" r="3.6"/><circle cx="125" cy="55" r="3.6"/><circle cx="155" cy="55" r="3.6"/><circle cx="125" cy="65" r="3.6"/><circle cx="165" cy="65" r="3.6"/><circle cx="185" cy="5" r="3.6"/><circle cx="195" cy="5" r="3.6"/><circle cx="205" cy="5" r="3.6"/><circle cx="215" cy="5" r="3.6"/><circle cx="225" cy="5" r="3.6"/><circle cx="205" cy="15" r="3.6"/><circle cx="205" cy="25" r="3.6"/><circle cx="205" cy="35" r="3.6"/><circle cx="205" cy="45" r="3.6"/><circle cx="205" cy="55" r="3.6"/><circle cx="205" cy="65" r="3.6"/><circle cx="245" cy="5" r="3.6"/><circle cx="255" cy="5" r="3.6"/><circle cx="265" cy="5" r="3.6"/><circle cx="275" cy="5" r="3.6"/><circle cx="285" cy="5" r="3.6"/><circle cx="245" cy="15" r="3.6"/><circle cx="245" cy="25" r="3.6"/><circle cx="245" cy="35" r="3.6"/><circle cx="255" cy="35" r="3.6"/><circle cx="265" cy="35" r="3.6"/><circle cx="275" cy="35" r="3.6"/><circle cx="245" cy="45" r="3.6"/><circle cx="245" cy="55" r="3.6"/><circle cx="245" cy="65" r="3.6"/><circle cx="315" cy="5" r="3.6"/><circle cx="325" cy="5" r="3.6"/><circle cx="335" cy="5" r="3.6"/><circle cx="305" cy="15" r="3.6"/><circle cx="345" cy="15" r="3.6"/><circle cx="305" cy="25" r="3.6"/><circle cx="345" cy="25" r="3.6"/><circle cx="305" cy="35" r="3.6"/><circle cx="345" cy="35" r="3.6"/><circle cx="305" cy="45" r="3.6"/><circle cx="345" cy="45" r="3.6"/><circle cx="305" cy="55" r="3.6"/><circle cx="345" cy="55" r="3.6"/><circle cx="315" cy="65" r="3.6"/><circle cx="325" cy="65" r="3.6"/><circle cx="335" cy="65" r="3.6"/><circle cx="365" cy="5" r="3.6"/><circle cx="365" cy="15" r="3.6"/><circle cx="365" cy="25" r="3.6"/><circle cx="365" cy="35" r="3.6"/><circle cx="365" cy="45" r="3.6"/><circle cx="365" cy="55" r="3.6"/><circle cx="365" cy="65" r="3.6"/><circle cx="375" cy="65" r="3.6"/><circle cx="385" cy="65" r="3.6"/><circle cx="395" cy="65" r="3.6"/><circle cx="405" cy="65" r="3.6"/><circle cx="435" cy="5" r="3.6"/><circle cx="445" cy="5" r="3.6"/><circle cx="455" cy="5" r="3.6"/><circle cx="445" cy="15" r="3.6"/><circle cx="445" cy="25" r="3.6"/><circle cx="445" cy="35" r="3.6"/><circle cx="445" cy="45" r="3.6"/><circle cx="445" cy="55" r="3.6"/><circle cx="435" cy="65" r="3.6"/><circle cx="445" cy="65" r="3.6"/><circle cx="455" cy="65" r="3.6"/><circle cx="495" cy="5" r="3.6"/><circle cx="505" cy="5" r="3.6"/><circle cx="515" cy="5" r="3.6"/><circle cx="485" cy="15" r="3.6"/><circle cx="525" cy="15" r="3.6"/><circle cx="485" cy="25" r="3.6"/><circle cx="525" cy="25" r="3.6"/><circle cx="485" cy="35" r="3.6"/><circle cx="525" cy="35" r="3.6"/><circle cx="485" cy="45" r="3.6"/><circle cx="525" cy="45" r="3.6"/><circle cx="485" cy="55" r="3.6"/><circle cx="525" cy="55" r="3.6"/><circle cx="495" cy="65" r="3.6"/><circle cx="505" cy="65" r="3.6"/><circle cx="515" cy="65" r="3.6"/></svg>
+      <h1><span class="orb">MOON ORBIT</span>평범함을 넘어, 새로운 가능성을 탐구하는 디자이너 <em>문정서</em>입니다.</h1>
+      <p>평범함을 넘어, 새로운 가능성을 탐구하다.</p>
+      <div class="btns"><a class="btn solid" href="#board">▸ 달로 출발하기</a><a class="btn" href="https://www.behance.net/gallery/259467839/2026-DESIGN-PORTFOLIO-">Behance ↗</a></div>
+      <p class="tip">TIP · 점 글씨를 눌러 보세요 · 달 궤도의 태그를 누르면 그 프로젝트로 날아가요</p>
+      <button class="launch" type="button" aria-label="숨은 신호 열어보기"><span class="rocket" id="rocket" aria-hidden="true">   /\
+  /  \
+ | MJ |
+ | () |
+/|____|\
+  ^^^^ </span><span class="sig" aria-hidden="true"><b>! INCOMING SIGNAL</b>CLICK THE ROCKET</span></button>
+    </div>
+    <div class="orbit" id="orbit" aria-label="달 궤도를 도는 프로젝트">
+      <a class="tag" href="#somsang" style="--ac:#3fb0f0">MJ001 소생솜생</a>
+      <a class="tag" href="#kkuldanji" style="--ac:#f5b82e">MJ002 꿀단지</a>
+      <a class="tag" href="#aladdin" style="--ac:#d39a78">MJ003 알라딘 광고</a>
+      <a class="tag" href="#haenam" style="--ac:#ff5a2a">MJ004 해남</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.board{position:relative;padding:clamp(40px,5vw,72px) max(5vw,16px) 0}
+.bwrap{max-width:1240px;margin:0 auto}
+.btop{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.board h2{font:400 clamp(24px,3.2vw,38px)/1 'Score Board',monospace;color:var(--moon);letter-spacing:.04em}
+.board h2 small{font:13px Galmuri11,monospace;color:var(--dim);margin-left:10px;letter-spacing:0}
+.bclock{font:400 clamp(22px,3vw,34px)/1 'Score Board',monospace;color:var(--sky);letter-spacing:.06em}
+.bpanel{background:#050607 radial-gradient(circle,#ffffff10 1px,transparent 1.4px) 0 0/6px 6px;border:1.5px solid #262b30;padding:14px clamp(10px,2vw,22px) 18px;overflow-x:auto}
+.brow{--c:calc(1.02em + 2px);font-size:clamp(14px,1.9vw,23px);display:grid;grid-template-columns:calc(5*var(--c)) calc(5*var(--c)) minmax(calc(10*var(--c)),1fr) calc(5*var(--c)) calc(8*var(--c));gap:clamp(10px,1.6vw,22px);align-items:center;padding:7px 8px;text-decoration:none;color:inherit;transition:background .2s}
+.brow+.brow{border-top:1px dashed #1e2226}
+a.brow:hover,a.brow:focus-visible{background:#ffffff0b;outline:none}
+a.brow:focus-visible{box-shadow:inset 0 0 0 2px var(--sky)}
+.bh{color:var(--dim);padding-block:2px 8px}.bh span{font:12px Galmuri11,monospace}
+.fg{display:inline-flex;gap:2px;white-space:nowrap}
+.fl{display:inline-grid;place-items:center;width:1.02em;height:1.42em;position:relative;font:400 1em/1 'Score Board',monospace;font-style:normal;color:var(--moon);background:#16191c radial-gradient(circle,#ffffff14 .7px,transparent 1px) 0 0/3px 3px;border-radius:2px;box-shadow:inset 0 -1px 0 #000a}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#030303}
+.fl.flip{animation:flap .08s linear}
+@keyframes flap{50%{transform:scaleY(.15)}}
+.c-f .fl{color:var(--ink)}
+.st-arrived .fl{color:var(--sky)}
+.st-boarding .fl{animation:blink 1.2s steps(1) infinite}
+.mq{margin:clamp(24px,3vw,40px) calc(-1*max(5vw,16px)) 0;border-block:1px solid var(--line);overflow:hidden;padding:14px 0;white-space:nowrap;background:#050607}
+.mq-t{display:inline-flex;gap:28px;padding-right:28px;animation:mq 34s linear infinite;font:400 clamp(18px,2.2vw,26px) 'Score Board',monospace;color:#cfd5db}
+.mq-t b{color:var(--moon);font-weight:400}
+.mq:hover .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:760px){.c-t,.c-g{display:none}.brow{--c:calc(1.02em + 1px);font-size:clamp(9px,2.75vw,15px);gap:8px;padding-inline:2px;grid-template-columns:calc(5*var(--c)) calc(10*var(--c)) calc(8*var(--c))}.bpanel{padding-inline:8px}.fg{gap:1px}}
+</style>
+<section class="board" id="board" aria-labelledby="boardT">
+  <div class="bwrap">
+    <div class="btop"><h2 id="boardT"><span aria-hidden="true">✈</span> DEPARTURES ▸ MOON <small>달 행 · MOON AIR</small></h2><div class="bclock" id="bclock" aria-hidden="true">--:--</div></div>
+    <div class="bpanel">
+      <div class="brow bh" aria-hidden="true"><span class="c-t">TIME</span><span class="c-f">FLIGHT</span><span class="c-d">DESTINATION</span><span class="c-g">GATE</span><span class="c-s">STATUS</span></div>
+      <a class="brow" href="#somsang" aria-label="소생솜생, 2026년 3월, 브랜드 디자인"><span class="c-t"><span class="fg " data-v="26.03"><i class="fl">2</i><i class="fl">6</i><i class="fl">.</i><i class="fl">0</i><i class="fl">3</i></span></span><span class="c-f"><span class="fg " data-v="MJ001"><i class="fl">M</i><i class="fl">J</i><i class="fl">0</i><i class="fl">0</i><i class="fl">1</i></span></span><span class="c-d"><span class="fg " data-v="SOMSANG   "><i class="fl">S</i><i class="fl">O</i><i class="fl">M</i><i class="fl">S</i><i class="fl">A</i><i class="fl">N</i><i class="fl">G</i><i class="fl">&nbsp;</i><i class="fl">&nbsp;</i><i class="fl">&nbsp;</i></span></span><span class="c-g"><span class="fg " data-v="BRAND"><i class="fl">B</i><i class="fl">R</i><i class="fl">A</i><i class="fl">N</i><i class="fl">D</i></span></span><span class="c-s"><span class="fg st-boarding" data-v="BOARDING"><i class="fl">B</i><i class="fl">O</i><i class="fl">A</i><i class="fl">R</i><i class="fl">D</i><i class="fl">I</i><i class="fl">N</i><i class="fl">G</i></span></span></a>
+<a class="brow" href="#kkuldanji" aria-label="꿀단지, 2025년 9월, UX/UI 디자인"><span class="c-t"><span class="fg " data-v="25.09"><i class="fl">2</i><i class="fl">5</i><i class="fl">.</i><i class="fl">0</i><i class="fl">9</i></span></span><span class="c-f"><span class="fg " data-v="MJ002"><i class="fl">M</i><i class="fl">J</i><i class="fl">0</i><i class="fl">0</i><i class="fl">2</i></span></span><span class="c-d"><span class="fg " data-v="KKULDANJI "><i class="fl">K</i><i class="fl">K</i><i class="fl">U</i><i class="fl">L</i><i class="fl">D</i><i class="fl">A</i><i class="fl">N</i><i class="fl">J</i><i class="fl">I</i><i class="fl">&nbsp;</i></span></span><span class="c-g"><span class="fg " data-v="UX/UI"><i class="fl">U</i><i class="fl">X</i><i class="fl">/</i><i class="fl">U</i><i class="fl">I</i></span></span><span class="c-s"><span class="fg st-arrived" data-v="ARRIVED "><i class="fl">A</i><i class="fl">R</i><i class="fl">R</i><i class="fl">I</i><i class="fl">V</i><i class="fl">E</i><i class="fl">D</i><i class="fl">&nbsp;</i></span></span></a>
+<a class="brow" href="#aladdin" aria-label="알라딘 중고서점 광고, 2025년 9월, 광고 영상"><span class="c-t"><span class="fg " data-v="25.09"><i class="fl">2</i><i class="fl">5</i><i class="fl">.</i><i class="fl">0</i><i class="fl">9</i></span></span><span class="c-f"><span class="fg " data-v="MJ003"><i class="fl">M</i><i class="fl">J</i><i class="fl">0</i><i class="fl">0</i><i class="fl">3</i></span></span><span class="c-d"><span class="fg " data-v="ALADDIN AD"><i class="fl">A</i><i class="fl">L</i><i class="fl">A</i><i class="fl">D</i><i class="fl">D</i><i class="fl">I</i><i class="fl">N</i><i class="fl">&nbsp;</i><i class="fl">A</i><i class="fl">D</i></span></span><span class="c-g"><span class="fg " data-v="FILM "><i class="fl">F</i><i class="fl">I</i><i class="fl">L</i><i class="fl">M</i><i class="fl">&nbsp;</i></span></span><span class="c-s"><span class="fg st-arrived" data-v="ARRIVED "><i class="fl">A</i><i class="fl">R</i><i class="fl">R</i><i class="fl">I</i><i class="fl">V</i><i class="fl">E</i><i class="fl">D</i><i class="fl">&nbsp;</i></span></span></a>
+<a class="brow" href="#haenam" aria-label="해남 리브랜딩, 2025년 10월, 지역 브랜딩"><span class="c-t"><span class="fg " data-v="25.10"><i class="fl">2</i><i class="fl">5</i><i class="fl">.</i><i class="fl">1</i><i class="fl">0</i></span></span><span class="c-f"><span class="fg " data-v="MJ004"><i class="fl">M</i><i class="fl">J</i><i class="fl">0</i><i class="fl">0</i><i class="fl">4</i></span></span><span class="c-d"><span class="fg " data-v="HAENAM    "><i class="fl">H</i><i class="fl">A</i><i class="fl">E</i><i class="fl">N</i><i class="fl">A</i><i class="fl">M</i><i class="fl">&nbsp;</i><i class="fl">&nbsp;</i><i class="fl">&nbsp;</i><i class="fl">&nbsp;</i></span></span><span class="c-g"><span class="fg " data-v="BRAND"><i class="fl">B</i><i class="fl">R</i><i class="fl">A</i><i class="fl">N</i><i class="fl">D</i></span></span><span class="c-s"><span class="fg st-arrived" data-v="ARRIVED "><i class="fl">A</i><i class="fl">R</i><i class="fl">R</i><i class="fl">I</i><i class="fl">V</i><i class="fl">E</i><i class="fl">D</i><i class="fl">&nbsp;</i></span></span></a>
+    </div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="mq-t"><span>BRAND IDENTITY</span><b>✳</b><span>PACKAGE</span><b>✳</b><span>UX/UI</span><b>✳</b><span>AD FILM</span><b>✳</b><span>CHARACTER</span><b>✳</b><span>WEB DESIGN</span><b>✳</b><span>EDITORIAL</span><b>✳</b><span>REGIONAL BRANDING</span><b>✳</b><span>BRAND IDENTITY</span><b>✳</b><span>PACKAGE</span><b>✳</b><span>UX/UI</span><b>✳</b><span>AD FILM</span><b>✳</b><span>CHARACTER</span><b>✳</b><span>WEB DESIGN</span><b>✳</b><span>EDITORIAL</span><b>✳</b><span>REGIONAL BRANDING</span><b>✳</b></div></div>
+</section>
+
+<style>
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{font-size:clamp(40px,5.4vw,64px)}
+.sec-head h2::before{content:"> ";font:400 .5em Galmuri11,monospace;color:var(--moon);vertical-align:.25em}
+.sec-head p{margin:6px 0 0;color:var(--soft);font:13px Galmuri11,monospace}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{font:14px Galmuri11,monospace;min-height:44px;padding:0 14px;background:transparent;color:var(--soft);border:1.5px solid var(--line);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.filt button::before{content:"[ "}.filt button::after{content:" ]"}
+.filt button:hover{color:var(--ink);border-color:var(--soft)}
+.filt button[aria-pressed=true]{background:var(--moon);color:#0b0c0e;border-color:var(--moon)}
+.filt button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.card{position:relative;display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);transition:transform .25s ease,border-color .25s}
+.card::before{content:"┌ " attr(data-code) " ─────────────────────────────────────────────";position:absolute;left:12px;right:12px;top:-.8em;font:12px Galmuri11,monospace;color:var(--ac);background:var(--bg);white-space:nowrap;overflow:hidden;width:max-content;max-width:calc(100% - 24px);padding-right:6px;z-index:1}
+.js .card.rv.in:hover,.js .card.rv.in:focus-visible,.card:hover{transform:translateY(-6px);border-color:var(--ac);outline:none}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:#000}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .6s ease;filter:saturate(.85) brightness(.92)}
+.card:hover .ph img{transform:scale(1.04);filter:none}
+.card .tx{padding:18px 20px 22px;border-top:1px dashed var(--line)}
+.card .tx .lab{color:var(--ac)!important}
+.card h3{font-size:clamp(24px,2.4vw,30px);margin-top:4px}
+.card p{margin:6px 0 12px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font:12px Galmuri11,monospace;padding:3px 8px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head rv"><div><h2>Work</h2><p>2025 – 2026 · 프로젝트 <span id="cnt">4</span>개 · 4 STATIONS TO THE MOON</p></div><div class="filt" role="group" aria-label="분야별로 보기"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="brand" aria-pressed="false">브랜드</button><button type="button" data-f="ux" aria-pressed="false">UX/UI</button><button type="button" data-f="film" aria-pressed="false">영상</button></div></div>
+    <div class="grid">
+      <a class="card rv" data-cat="brand" href="#somsang" data-code="MJ001 · BRAND" style="--ac:#3fb0f0"><div class="ph"><img src="img/som-hero.jpg" alt="소생솜생 대표 이미지" loading="lazy" width="1800" height="1012"></div><div class="tx"><div class="lab" style="color:#1597dd">BRAND DESIGN · 2026</div><h3>소생솜생 SOMSANG</h3><p>새로운 생명을 불어넣는 인형 업사이클링 브랜드</p><ul class="tags"><li>브랜드 아이덴티티</li><li>패키지</li><li>웹 디자인</li><li>개인 100%</li></ul></div></a>
+      <a class="card rv" data-cat="ux" href="#kkuldanji" data-code="MJ002 · UX/UI" style="--ac:#f5b82e"><div class="ph"><img src="img/kk-hero.jpg" alt="꿀단지 앱 대표 이미지" loading="lazy" width="1800" height="1012"></div><div class="tx"><div class="lab" style="color:#d98f12">UX/UI DESIGN · 2025</div><h3>꿀단지</h3><p>세대가 연결되어 함께 배우고 나누는 스킬 교환 앱</p><ul class="tags"><li>UX 리서치</li><li>IA</li><li>UI 디자인</li><li>팀 · 디자인 80%</li></ul></div></a>
+      <a class="card rv" data-cat="film" href="#aladdin" data-code="MJ003 · FILM" style="--ac:#d39a78"><div class="ph"><img src="img/al-hero.jpg" alt="알라딘 중고서점 광고 대표 이미지" loading="lazy" width="1800" height="1012"></div><div class="tx"><div class="lab" style="color:#8a5f48">AD FILM · 2025</div><h3>알라딘 중고서점 광고</h3><p>읽은 책에서, 잇는 책으로</p><ul class="tags"><li>광고 기획</li><li>영상 편집</li><li>색 보정</li><li>팀 · 기여도 80%</li></ul></div></a>
+      <a class="card rv" data-cat="brand" href="#haenam" data-code="MJ004 · BRAND" style="--ac:#ff5a2a"><div class="ph"><img src="img/hn-mock.jpg" alt="해남 리브랜딩 목업 모음" loading="lazy" width="1800" height="1012"></div><div class="tx"><div class="lab" style="color:#e63300">REGIONAL BRANDING · 2025</div><h3>해남 Haenam</h3><p>땅끝의 쉼, 해남 — 지역 리브랜딩</p><ul class="tags"><li>브랜드 전략</li><li>그래픽</li><li>홍보물</li><li>개인 100%</li></ul></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{border-top:1px solid var(--line)}
+.stn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font:12px Galmuri11,monospace;color:var(--dim);margin-bottom:clamp(24px,3vw,40px)}
+.stn span:nth-child(2){color:var(--ac)}
+.proj .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-bottom:clamp(28px,4vw,48px)}
+.proj .kicker{color:var(--ac);font:13px Galmuri11,monospace;margin-bottom:12px}
+.proj .kicker::before{content:"> "}.proj .kicker::after{content:"_";animation:blink 1s steps(1) infinite}
+.proj h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:14px}
+.proj h2 span{display:block;font:600 17px Galmuri11,monospace;color:var(--soft);margin-top:10px}
+.proj .ov p{margin:0 0 12px;max-width:40em;color:#c9cfd4}
+.meta{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;margin:0;padding:26px 22px 22px;border:1.5px dashed var(--ac);background:rgba(8,9,11,.7);align-self:start}
+.meta::before{content:"MISSION LOG";position:absolute;left:14px;top:-.8em;padding:0 8px;background:var(--bg);font:12px Galmuri11,monospace;color:var(--ac)}
+.meta dt{font:13px Galmuri11,monospace;color:var(--ac);padding-top:2px}
+.meta dd{margin:0;color:#c9cfd4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{display:inline-flex;align-items:center;gap:8px;font:12px Galmuri11,monospace;padding:4px 10px 4px 4px;border:1px solid var(--line);color:var(--soft)}
+.chips i{width:20px;height:20px;background:var(--c)}
+.ext{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:14px Galmuri11,monospace;color:var(--ac);text-underline-offset:4px}
+.gal{display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal button{all:unset;cursor:zoom-in;overflow:hidden;background:#000;display:block;border:1px solid var(--line);transition:border-color .25s}
+.gal button:hover{border-color:var(--ac)}
+.gal button:first-child,.gal .full{grid-column:1/-1}
+.gal button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.gal img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal button:hover img{transform:scale(1.03)}
+.gal .mini{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,12px)}
+.gal .mini button:first-child{grid-column:auto}
+.gal .mini img{aspect-ratio:1;object-fit:cover;width:100%;height:100%}
+.mini-cap{grid-column:1/-1;margin:2px 0 0;font:12px Galmuri11,monospace;color:var(--dim)}
+.gal .tall img{aspect-ratio:2/3;object-fit:cover}
+.gal .p32 img{aspect-ratio:3/2;object-fit:cover}
+.gal .film{grid-column:1/-1;margin:0;border:1.5px solid var(--ac);background:#000}
+.film-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 12px;border-bottom:1.5px solid var(--ac);font-size:12px;color:var(--ac)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.film figcaption{padding:10px 12px;font-size:13px;color:var(--soft);border-top:1px dashed var(--line)}
+.gal .story{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(18px,3vw,36px);border:1px dashed var(--line);background:rgba(63,176,240,.06)}
+.story h3{font-size:clamp(22px,2.4vw,30px);margin:8px 0 12px}
+.story .lab{color:var(--ac)}
+.story p{margin:0 0 16px;color:#c9cfd4}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+.steps b{display:grid;place-items:center;min-width:30px;height:22px;background:var(--ac);color:#0b0c0e;font-size:11px}
+.gal .story .tosun{background:transparent;border:0}
+.gal .story .tosun img{filter:drop-shadow(0 20px 30px rgba(63,176,240,.25))}
+@media(max-width:760px){.gal .story{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.proj .top{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}.gal .mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band proj" id="somsang" style="--ac:#3fb0f0">
+  <div class="wrap">
+    <div class="stn" aria-hidden="true"><span>── STATION 01 ──────────────</span><span>SOMSANG.EXE</span><span>TO MOON 288,300 km</span></div>
+    <div class="top rv">
+      <div class="ov">
+        <div class="kicker">MJ001 · STATION 01 · BRAND DESIGN</div>
+        <h2>소생솜생 SOMSANG<span>새로운 생명을 불어넣는 업사이클링 브랜드</span></h2>
+        <p>“오래된 추억은 사라지는 것이 아니라, 새로운 모습으로 이어질 수 있습니다.”</p>
+        <p>솜생은 오랜 시간 함께한 애착인형에 새로운 생명을 불어넣는 업사이클링 브랜드입니다. 낡고 훼손되어 더 이상 함께하기 어려워진 인형을 수거해 솜과 원단을 재활용하여 새로운 형태로 재탄생시키고, 인형에 담긴 기억을 기록하고 공유합니다. NFC 기술과 웹 서비스로 수거부터 나눔까지의 경험을 설계했습니다.</p>
+        <div class="chips" aria-label="브랜드 컬러"><span><i style="--c:#1597dd"></i>#1597DD</span><span><i style="--c:#b0e5ff"></i>#B0E5FF</span><span><i style="--c:#e7e7e7"></i>#E7E7E7</span></div>
+        <a class="ext" href="https://alalalal5644.github.io/somsang-website/">SOMSANG 웹사이트 방문하기 ↗</a>
+      </div>
+      <dl class="meta"><dt>기간</dt><dd>2026.03 – 2026.11</dd><dt>형태</dt><dd>개인 프로젝트 · 기여도 100%</dd><dt>분야</dt><dd>브랜드 디자인</dd><dt>역할</dt><dd>브랜드 기획, 브랜드 아이덴티티, 패키지 디자인, 편집 디자인, 웹 디자인, 브랜드 필름 제작</dd><dt>툴</dt><dd>Illustrator · Photoshop · Figma</dd></dl>
+    </div>
+    <div class="gal">
+      <button type="button" class="rv"><img src="img/som-hero.jpg" alt="소생솜생 브랜드 가이드북, 리본 키트 패키지, 굿즈와 웹사이트 목업" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/som-id.jpg" alt="소생솜생 로고, 컬러, 그래픽 모티프, 아이콘, 패턴과 캐릭터 소미" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/som-pkg.jpg" alt="Re-born Kit 슬리브 서랍형 패키지 전개도와 목업" loading="lazy" width="1800" height="1012"></button>
+      <div class="mini rv" role="group" aria-label="목업 모음">
+        <button type="button"><img src="img/som-poster.jpg" alt="버려짐이 아닌, 새로운 기억으로 다시 태어납니다 — 캐릭터 소미 포스터" loading="lazy" width="1200" height="1788"></button>
+        <button type="button"><img src="img/som-hand.jpg" alt="손으로 열어 보는 Re-born Kit 패키지 사진" loading="lazy" width="1200" height="1799"></button>
+        <button type="button"><img src="img/som-leaflet.jpg" alt="소생솜생 리플릿과 스티커 목업" loading="lazy" width="1800" height="1200"></button>
+        <button type="button"><img src="img/som-book.jpg" alt="인형의 기억을 기록하는 오브젝트 프로필 북 목업" loading="lazy" width="1448" height="1086"></button>
+        <button type="button"><img src="img/som-laptop.jpg" alt="소생솜생 웹사이트 노트북 목업" loading="lazy" width="1800" height="1200"></button>
+        <p class="mini-cap">MOCKUP × 5 · 눌러서 크게 보기</p>
+      </div>
+      <figure class="film rv">
+        <div class="film-h"><span>▶ BRAND FILM · 01:27</span><span>SOM-001 · 토순이</span></div>
+        <video controls preload="metadata" playsinline poster="img/som-film.jpg" width="1280" height="720"><source src="img/som-film.mp4" type="video/mp4"></video>
+        <figcaption>버리기엔 아까운 추억 — 소중한 나의 인형, 토순이의 이야기</figcaption>
+      </figure>
+      <div class="story rv">
+        <div class="story-t">
+          <div class="lab">SOM-001 · TOSUN</div>
+          <h3>토순이, 키링이 되어 다시 곁으로</h3>
+          <p>브랜드 필름 속 토순이는 NFC 키링으로 다시 태어나요. 키링을 휴대폰에 대면 토순이와 함께한 기억을 모은 메모리 아카이브가 열리고, 가방에서 떨어져 잃어버렸을 때는 분실 모드가 주인을 찾아 줘요. 주인의 연락처와 주소는 공개되지 않아요.</p>
+          <ol class="steps"><li><b>01</b>브랜드 필름 · 소중한 나의 인형</li><li><b>02</b>NFC 키링 · SOM-001</li><li><b>03</b>메모리 아카이브 · 분실 모드</li></ol>
+        </div>
+        <button type="button" class="tosun"><img src="img/som-tosun.webp" alt="토순이 메모리 아카이브와 분실 모드 앱 화면 목업" loading="lazy" width="1600" height="1130"></button>
+      </div>
+      <button type="button" class="rv"><img src="img/som-web.jpg" alt="SOMSANG 웹사이트 화면 디자인" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/som-nfc.jpg" alt="NFC 키링과 QR 코드로 연결되는 인형 기록 페이지" loading="lazy" width="1800" height="1012"></button>
+    </div>
+  </div>
+</section>
+<section class="band proj" id="kkuldanji" style="--ac:#f5b82e">
+  <div class="wrap">
+    <div class="stn" aria-hidden="true"><span>── STATION 02 ──────────────</span><span>KKULDANJI.EXE</span><span>TO MOON 192,200 km</span></div>
+    <div class="top rv">
+      <div class="ov">
+        <div class="kicker">MJ002 · STATION 02 · UX/UI DESIGN</div>
+        <h2>꿀단지<span>우리 단지의 꿀팁, 내 단지에 담자! — 세대 간 스킬 교환 앱</span></h2>
+        <p>은퇴 후 사회적 역할을 잃은 시니어의 지혜와, 생활 기술이 부족한 청년 세대의 필요를 연결합니다. 돈이 아닌 신뢰와 교류를 바탕으로 한 새로운 동네 배움 문화를 만드는 모바일 서비스입니다.</p>
+        <p>‘꿀(스킬·꿀팁)’과 ‘단지(동네·그릇)’를 합친 이름에 세대가 모여 서로의 배움을 담는 공간이라는 뜻을 담았습니다. 시니어 고립과 청년 1인 가구의 생활 기술 문제를 데이터와 인터뷰로 정의하고, 페르소나·고객 여정 지도·IA를 거쳐 AI 추천 기반의 매칭 화면까지 설계했습니다.</p>
+        <div class="chips" aria-label="브랜드 컬러"><span><i style="--c:#f57f17"></i>#F57F17</span><span><i style="--c:#fec23c"></i>#FEC23C</span><span><i style="--c:#fefefe"></i>#FEFEFE</span></div>
+      </div>
+      <dl class="meta"><dt>기간</dt><dd>2025.09 – 2025.12</dd><dt>형태</dt><dd>팀 프로젝트 · 기획 100%, 디자인 80%</dd><dt>분야</dt><dd>UX/UI 디자인</dd><dt>역할</dt><dd>UX Research, User Flow, IA, UI Design, Prototyping</dd><dt>툴</dt><dd>Illustrator · Figma</dd></dl>
+    </div>
+    <div class="gal">
+      <button type="button" class="rv"><img src="img/kk-hero.jpg" alt="꿀단지 로고와 앱 스플래시, 홈 화면" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-intent.jpg" alt="기획 의도: 꿀(스킬·꿀팁)과 단지(동네·그릇)를 잇는 세대 교류" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-problem.jpg" alt="문제 정의: 시니어 고립, 청년 생활 기술 빈곤, 지역 상호 부조 약화" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-persona.jpg" alt="페르소나: 시니어 사용자 최영숙" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-journey.jpg" alt="고객 여정 지도: 청년 사용자 박준영" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-ia.jpg" alt="정보 구조(IA)" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-flow.jpg" alt="시니어 사용자 유저 플로우" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="full rv"><img src="img/kk-sys.jpg" alt="꿀단지 서비스 브랜딩과 디자인 시스템" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-onboard.jpg" alt="온보딩: 스킬 카테고리 선택과 추천" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-home.jpg" alt="홈: AI 추천 기반 스킬 교환 유저 선택" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-near.jpg" alt="우리 단지: 근처의 스킬 유저 찾기" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/kk-chat.jpg" alt="채팅: 매칭된 유저와 대화하고 약속 잡기" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="full rv"><img src="img/kk-mock.jpg" alt="꿀단지 앱 화면 목업 모음" loading="lazy" width="1800" height="1012"></button>
+    </div>
+  </div>
+</section>
+<section class="band proj" id="aladdin" style="--ac:#d39a78">
+  <div class="wrap">
+    <div class="stn" aria-hidden="true"><span>── STATION 03 ──────────────</span><span>ALADDIN AD.EXE</span><span>TO MOON 96,100 km</span></div>
+    <div class="top rv">
+      <div class="ov">
+        <div class="kicker">MJ003 · STATION 03 · AD FILM</div>
+        <h2>알라딘 중고서점 광고<span>읽은 책에서, 잇는 책으로</span></h2>
+        <p>한 권의 중고책이 여러 사람의 손을 거치며 시대와 세대를 잇는다는 생각에서 출발한 광고 영상입니다. 책을 매개로 순환과 연결의 의미를 전하는 것을 목표로, 같은 책을 읽는 서로 다른 세대의 인물을 하나의 흐름으로 엮었습니다.</p>
+        <p>광고 기획부터 소품 제작, 촬영 후 색 보정과 음향·영상 편집까지 맡았고, 옥외 광고와 지하철 광고로의 확장 시안도 함께 제작했습니다.</p>
+      </div>
+      <dl class="meta"><dt>기간</dt><dd>2025.09 – 2025.12</dd><dt>형태</dt><dd>팀 프로젝트 · 기여도 80%</dd><dt>분야</dt><dd>광고 영상 디자인</dd><dt>역할</dt><dd>광고 기획, 소품 제작, 색 보정, 음향 편집, 영상 편집</dd><dt>툴</dt><dd>Illustrator · Premiere Pro · After Effects</dd></dl>
+    </div>
+    <div class="gal">
+      <button type="button" class="rv"><img src="img/al-hero.jpg" alt="책을 읽는 인물과 카피 읽은 책에서, 잇는 책으로" loading="lazy" width="1800" height="1012"></button>
+      <figure class="film rv">
+        <div class="film-h"><span>▶ AD FILM · 02:26</span><span>알라딘 중고서점 · 읽은 책에서, 잇는 책으로</span></div>
+        <video controls preload="metadata" playsinline poster="img/al-film.jpg" width="1280" height="720"><source src="img/al-film.mp4" type="video/mp4"></video>
+        <figcaption>같은 책을 읽는 서로 다른 세대가 한 권의 책으로 이어지는 광고 영상</figcaption>
+      </figure>
+      <button type="button" class="rv"><img src="img/al-ov.jpg" alt="프로젝트 개요: 책을 중심으로 시대, 순환, 연결을 잇는 구조" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/al-dir.jpg" alt="크리에이티브 디렉션: 커뮤니케이션 목표, 타깃, 메인 아이디어와 키 카피" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="p32 rv"><img src="img/al-bill.jpg" alt="건물 외벽 옥외 광고 적용 이미지" loading="lazy" width="1800" height="1268"></button>
+      <button type="button" class="p32 rv"><img src="img/al-sub.jpg" alt="지하철 역사 광고 적용 이미지" loading="lazy" width="1800" height="1083"></button>
+    </div>
+  </div>
+</section>
+<section class="band proj" id="haenam" style="--ac:#ff5a2a">
+  <div class="wrap">
+    <div class="stn" aria-hidden="true"><span>── STATION 04 ──────────────</span><span>HAENAM.EXE</span><span>TO MOON 48,050 km</span></div>
+    <div class="top rv">
+      <div class="ov">
+        <div class="kicker">MJ004 · STATION 04 · REGIONAL BRANDING</div>
+        <h2>해남 Haenam<span>땅끝의 쉼, 해남 — 지역 리브랜딩</span></h2>
+        <p>끝에서 머무는 곳이 아니라, 쉼을 통해 다시 시작되는 장소. 방문객이 해남의 일출과 일몰이 만드는 하루의 흐름 속에서 잠시 일상을 내려놓고 온전한 휴식을 경험하도록, 해남의 가치를 담은 지역 리브랜딩 프로젝트입니다.</p>
+        <p>해·쉼표·곡선 모티프를 조합한 로고는 한글 ‘해남’과 영문 ‘HAENAM’ 두 방식으로 모두 읽히도록 설계했고, 캐릭터 ‘해솜’과 함께 배너, 리플릿, 굿즈로 확장했습니다.</p>
+        <div class="chips" aria-label="브랜드 컬러"><span><i style="--c:#ff3600"></i>#FF3600</span><span><i style="--c:#663e28"></i>#663E28</span></div>
+      </div>
+      <dl class="meta"><dt>기간</dt><dd>2025.10 – 2025.12</dd><dt>형태</dt><dd>개인 프로젝트 · 기여도 100%</dd><dt>분야</dt><dd>지역 리브랜딩 디자인</dd><dt>역할</dt><dd>브랜드 전략 및 기획, 그래픽 디자인, 홍보물 디자인</dd><dt>툴</dt><dd>Illustrator · Photoshop</dd></dl>
+    </div>
+    <div class="gal">
+      <button type="button" class="rv"><img src="img/hn-hero.jpg" alt="해남 로고와 캐릭터 해솜, 해넘이 해맞이 축제 배너" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/hn-id.jpg" alt="해남 로고, 컬러, 그래픽 모티프, 아이콘, 패턴, 캐릭터, 타이포그래피" loading="lazy" width="1800" height="1012"></button>
+      <button type="button" class="rv"><img src="img/hn-mock.jpg" alt="스티커, 캐리어, 이어폰 케이스, 손수건, 배너, 리플릿, 가방, 마스킹테이프 목업" loading="lazy" width="1800" height="1012"></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.syswin{border:1.5px solid #2b3035;background:rgba(10,12,14,.82)}
+.systitle{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1.5px solid #2b3035;background:#121518;font:13px Galmuri11,monospace;color:var(--soft);white-space:nowrap;overflow:hidden}
+.systitle span:first-child{overflow:hidden;text-overflow:ellipsis;color:var(--sky)}
+.sysbody{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:clamp(24px,4vw,48px)}
+.me img{width:200px;clip-path:polygon(0 18px,6px 18px,6px 12px,12px 12px,12px 6px,18px 6px,18px 0,calc(100% - 18px) 0,calc(100% - 18px) 6px,calc(100% - 12px) 6px,calc(100% - 12px) 12px,calc(100% - 6px) 12px,calc(100% - 6px) 18px,100% 18px,100% calc(100% - 18px),calc(100% - 6px) calc(100% - 18px),calc(100% - 6px) calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) calc(100% - 6px),calc(100% - 18px) calc(100% - 6px),calc(100% - 18px) 100%,18px 100%,18px calc(100% - 6px),12px calc(100% - 6px),12px calc(100% - 12px),6px calc(100% - 12px),6px calc(100% - 18px),0 calc(100% - 18px));margin-bottom:22px;filter:drop-shadow(0 0 0 transparent)}
+.me .ph{display:inline-block;padding:0 10px 10px 0;background:linear-gradient(var(--moon),var(--moon)) 10px 10px/calc(100% - 10px) calc(100% - 10px) no-repeat}
+.me h2{font-size:clamp(32px,4vw,44px)}
+.me .lab{color:var(--sky);margin:6px 0 14px}
+.me p{margin:0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.cols h3{font-size:24px;margin-bottom:12px}
+.cols h3::before{content:"> ";font:400 .6em Galmuri11,monospace;color:var(--moon);vertical-align:.18em}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px;color:#c9cfd4}
+.cols li b{font:400 13px Galmuri11,monospace;color:var(--dim);white-space:nowrap;padding-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:14px 18px;list-style:none;margin:0;padding:0}
+.tools li{display:block}
+.tools img{width:56px;height:56px;border-radius:13px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.tools li:hover img{transform:translateY(-4px) rotate(-6deg)}
+@media(max-width:820px){.sysbody{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap syswin rv">
+    <div class="systitle" aria-hidden="true"><span>MOON.exe ── SYSTEM INFO ── PILOT: MOON JEONG SEO</span><span>[－][口][×]</span></div>
+    <div class="sysbody">
+    <div class="me">
+      <div class="ph"><img src="img/profile.jpg" alt="디자이너 문정서 프로필 사진" width="520" height="668"></div>
+      <h2>문정서</h2>
+      <div class="lab">MOON JEONG SEO · DESIGNER</div>
+      <p>을지대학교 의료홍보디자인과 재학 중이며 2027년 2월 졸업 예정입니다. 브랜드와 패키지, 영상, 앱 화면까지 매체를 가리지 않고 하나의 감정이 끝까지 이어지는 경험을 만듭니다.</p>
+    </div>
+    <div class="cols">
+      <div><h3>Education</h3><ul>
+        <li><b>2023.02</b><span>성일정보고등학교 졸업</span></li>
+        <li><b>2023.03</b><span>을지대학교 의료홍보디자인과 입학</span></li>
+        <li><b>2027.02</b><span>을지대학교 의료홍보디자인과 졸업 예정</span></li></ul></div>
+      <div><h3>Awards</h3><ul>
+        <li><b>2026</b><span>국제 크리에이티브 디자인 어워즈 공모전 우수상</span></li>
+        <li><b>2024</b><span>대학생 건전 문화 조성 및 도박 문제 예방을 위한 공모전 장려상</span></li>
+        <li><b>2024</b><span>국제 디자인 트렌드 대전 공모전 특선</span></li>
+        <li><b>2024</b><span>국제 디자인 트렌드 대전 공모전 입선</span></li>
+        <li><b>2023</b><span>국제 디자인 트렌드 대전 공모전 입선</span></li></ul></div>
+      <div><h3>Experience</h3><ul>
+        <li><b>2026.02–12</b><span>을지대학교 26년도 졸업전시회 ‘Oops Pops!’ 졸업준비위원회 전시기획 팀장</span></li>
+        <li><b>2026.02–04</b><span>을지재단 클리프비치 리조트 응용 매뉴얼북 제작</span></li>
+        <li><b>2024.04–06</b><span>HCAD(인간중심의 AI 디자인) 프로그램 수료</span></li></ul></div>
+      <div><h3>License</h3><ul>
+        <li><b>2021.07</b><span>ITQ 한글엑셀 B등급</span></li>
+        <li><b>2021.02</b><span>GTQ일러스트 2급</span></li>
+        <li><b>2020.12</b><span>GTQ그래픽기술자격 2급</span></li>
+        <li><b>2020.08</b><span>ITQ 아래한글 A등급</span></li>
+        <li><b>2020.08</b><span>ITQ 한글파워포인트 B등급</span></li></ul></div>
+      <div style="grid-column:1/-1"><h3>Skill</h3><ul class="tools"><li title="Photoshop"><img src="img/skill/photoshop.png" alt="Photoshop" width="84" height="84"></li><li title="Illustrator"><img src="img/skill/illustrator.png" alt="Illustrator" width="86" height="86"></li><li title="InDesign"><img src="img/skill/indesign.png" alt="InDesign" width="86" height="86"></li><li title="After Effects"><img src="img/skill/aftereffects.png" alt="After Effects" width="84" height="84"></li><li title="Premiere Pro"><img src="img/skill/premiere.png" alt="Premiere Pro" width="82" height="82"></li><li title="Figma"><img src="img/skill/figma.png" alt="Figma" width="77" height="77"></li></ul></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{min-height:90svh;display:grid;align-items:center}
+.contact .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.arrive{font:12px Galmuri11,monospace;color:var(--sky);margin-bottom:14px}
+.arrive em{font-style:normal;color:var(--moon)}
+.contact .wrap>div:first-child{background:rgba(8,9,11,.78);padding:clamp(20px,3vw,32px);border:1px solid var(--line)}
+.contact h2{font-size:clamp(38px,5vw,56px);color:var(--moon)}
+.contact p{margin:14px 0 0;color:#c3cad0;max-width:30em}
+.links{display:grid;gap:6px;margin-top:28px}
+.links a{display:flex;gap:14px;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:17px;border-bottom:1px dashed var(--line)}
+.links .lab{color:var(--moon);width:96px}
+.links a:hover span:last-child{color:var(--moon)}
+.term{border:1.5px solid #2b3035;background:rgba(5,6,7,.86);font:14px/1.9 Galmuri11,monospace;color:var(--sky);padding:18px 18px 20px;min-height:14em}
+.term .y{color:var(--moon)}
+.term .d{color:var(--dim)}
+.term .blk::after{content:"_";animation:blink 1s steps(1) infinite}
+footer{padding:0 max(5vw,16px) 28px;font:12px Galmuri11,monospace;color:var(--dim)}
+footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="arrive">▸ LANDING SEQUENCE · 남은 거리 <em>0 km</em> · WELCOME TO THE MOON</div>
+      <h2>함께 이야기해요</h2>
+      <p>포트폴리오에 대한 질문이나 협업 제안은 메일이나 인스타그램으로 편하게 연락 주세요.</p>
+      <div class="links">
+      <a href="mailto:alalal5644@naver.com"><span class="lab">EMAIL</span><span>alalal5644@naver.com</span></a>
+      <a href="https://www.instagram.com/moon_.noom/"><span class="lab">INSTAGRAM</span><span>@moon_.noom</span></a>
+      <a href="https://www.behance.net/gallery/259467839/2026-DESIGN-PORTFOLIO-"><span class="lab">BEHANCE</span><span>2026 Design Portfolio ↗</span></a>
+    </div>
+    </div>
+    <div class="term rv" aria-hidden="true" id="term"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Moon Jeong Seo. All rights reserved.</span><span>.. .-.. --- ...- . -.-- --- ..-</span></div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,4,5,.94);display:none;align-items:center;justify-content:center;padding:56px 12px 64px}
+.lb.on{display:flex}
+.lb img{max-width:min(1800px,100%);max-height:100%;width:auto}
+.lb button{position:absolute;min-width:48px;min-height:48px;border:1.5px solid var(--moon);background:#0b0c0e;color:var(--moon);font:18px Galmuri11,monospace;cursor:pointer}
+.lb button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.lb .x{top:10px;right:12px}.lb .pv{left:12px;bottom:10px}.lb .nx{right:12px;bottom:10px}
+.lb .cap{position:absolute;bottom:22px;left:72px;right:72px;text-align:center;color:var(--soft);font:12px Galmuri11,monospace}
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}
+.cur b{display:grid;place-items:center;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--moon);color:#0b0c0e;font:400 15px 'Score Board',monospace;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.cur.show b{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){.cur-on .gal button,.cur-on .card,.cur-on .tag{cursor:none}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;place-items:center;min-width:52px;min-height:52px;padding:4px 8px;background:#0b0c0e;border:1.5px solid var(--moon);color:var(--moon);text-decoration:none;font:11px/1.1 Galmuri11,monospace;text-align:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.err{position:fixed;left:50%;bottom:24px;z-index:90;width:min(420px,calc(100% - 32px));transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);background:#0b0c0e;color:var(--sky);font-family:Galmuri11,monospace;border:1.5px solid var(--sky);box-shadow:6px 6px 0 rgba(95,212,244,.3)}
+.err.on{transform:translate(-50%,0)}
+.err .t{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1.5px solid var(--sky);color:var(--moon);font-size:13px}
+.err .b{padding:14px 14px 16px;font-size:14px;line-height:1.7}
+.glitch{animation:gl .5s steps(2) 1}
+@keyframes gl{20%{transform:translate(-6px,2px);filter:hue-rotate(90deg)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,1px);filter:invert(1)}80%{transform:translate(2px,0)}}
+</style>
+<div class="err" id="err" role="status" aria-live="polite"><div class="t"><span>&lt;ERROR 806&gt;</span><span aria-hidden="true">[×]</span></div><div class="b">.. .-.. --- ...- . -.-- --- ..-<br><span style="color:#9aa3ab">MOON.exe가 당신에게 신호를 보냈어요.</span></div></div>
+<div class="cur" id="cur" aria-hidden="true"><b>VIEW</b></div>
+<a class="totop" id="totop" href="#top" aria-label="지구로, 맨 위로 가기">▲<br>EARTH</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="x" type="button" aria-label="닫기">✕</button>
+  <button class="pv" type="button" aria-label="이전 이미지">←</button>
+  <button class="nx" type="button" aria-label="다음 이미지">→</button>
+</div>
+
+<script>
+{
+  const lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
+  let list=[],idx=0,last=null;
+  const show=()=>{const s=list[idx];im.src=s.src;im.alt=s.alt;cap.textContent=s.alt+'  ('+(idx+1)+' / '+list.length+')'};
+  const open=(btn)=>{const g=btn.closest('.gal');list=[...g.querySelectorAll('img')];idx=list.indexOf(btn.querySelector('img'));last=btn;show();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()};
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus()};
+  const step=(d)=>{idx=(idx+d+list.length)%list.length;show()};
+  document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>open(b)));
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.pv').addEventListener('click',()=>step(-1));
+  lb.querySelector('.nx').addEventListener('click',()=>step(1));
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
+}
+</script>
+<script>
+{
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root=document.documentElement;
+  const hero=document.querySelector('.hero'),orbit=document.getElementById('orbit');
+
+  /* reveal on scroll */
+  const rvs=[...document.querySelectorAll('.rv')];
+  if('IntersectionObserver' in window&&!RM){
+    const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');rio.unobserve(el);setTimeout(()=>el.style.transitionDelay='',1100)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    rvs.forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),3)*90+'ms';rio.observe(el)});
+  } else rvs.forEach(el=>el.classList.add('in'));
+
+  /* dot lettering: pop in, react to pointer, morph PORTFOLIO > MOON > ORBIT > DESIGN */
+  const svg=document.querySelector('.dots');
+  if(svg){
+    const G={P:"11110100011000111110100001000010000",O:"01110100011000110001100011000101110",R:"11110100011000111110101001001010001",
+      T:"11111001000010000100001000010000100",F:"11111100001000011110100001000010000",L:"10000100001000010000100001000011111",
+      I:"01110001000010000100001000010001110",E:"11111100001000011110100001000011111",M:"10001110111010110101100011000110001",
+      N:"10001110011010110011100011000110001",S:"01111100001000001110000010000111110",D:"11110100011000110001100011000111110",
+      G:"01110100011000010111100011000101111",B:"11110100011000111110100011000111110"};
+    const WORDS=['PORTFOLIO','MOON','ORBIT','DESIGN'],STEP=10,R0=3.6,NS='http://www.w3.org/2000/svg';
+    const layout=w=>{const out=[];[...w].forEach((ch,k)=>{const g=G[ch];for(let i=0;i<35;i++)if(g[i]==='1')out.push([k*60+(i%5)*STEP+5,Math.floor(i/5)*STEP+5])});return out};
+    let cs=[...svg.querySelectorAll('circle')];
+    const need=Math.max(...WORDS.map(w=>layout(w).length));
+    while(cs.length<need){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',265);c.setAttribute('cy',35);c.setAttribute('r',0);svg.appendChild(c);cs.push(c)}
+    const pos=cs.map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy'),+c.getAttribute('r')]);
+    cs.forEach((c,i)=>c.style.transitionDelay=(RM?0:i*7)+'ms');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('on')));
+    setTimeout(()=>cs.forEach(c=>c.style.transitionDelay=''),RM?0:1400);
+    let wi=0,tw=0;
+    const morph=()=>{
+      wi=(wi+1)%WORDS.length;const word=WORDS[wi],tgt=layout(word);
+      svg.setAttribute('aria-label',word+' — 눌러서 단어 바꾸기');
+      const idx=cs.map((_,i)=>i).sort((a,b)=>pos[a][0]-pos[b][0]);
+      const from=pos.map(p=>p.slice()),to=cs.map(()=>null);
+      idx.forEach((ci,k)=>{if(k<tgt.length)to[ci]=[...tgt[k],R0]});
+      cs.forEach((c,i)=>{if(!to[i])to[i]=[from[i][0],from[i][1],0]});
+      if(RM){cs.forEach((c,i)=>{pos[i]=to[i];c.setAttribute('cx',to[i][0]);c.setAttribute('cy',to[i][1]);c.setAttribute('r',to[i][2])});return}
+      const t0=performance.now(),D=750;cancelAnimationFrame(tw);
+      const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+      const step=now=>{let done=true;cs.forEach((c,i)=>{const p=Math.min(1,Math.max(0,(now-t0-(i%24)*14)/D));if(p<1)done=false;const e=ease(p),arc=Math.sin(p*Math.PI)*((i%2?1:-1)*14);
+          const x=from[i][0]+(to[i][0]-from[i][0])*e,y=from[i][1]+(to[i][1]-from[i][1])*e+arc,r=from[i][2]+(to[i][2]-from[i][2])*e;
+          pos[i]=[x,y,r];c.setAttribute('cx',x.toFixed(2));c.setAttribute('cy',y.toFixed(2));c.setAttribute('r',r.toFixed(2))});
+        if(!done)tw=requestAnimationFrame(step);else cs.forEach((c,i)=>pos[i]=to[i].slice())};
+      tw=requestAnimationFrame(step);
+    };
+    let auto=RM?0:setInterval(()=>{if(!document.hidden&&hero.getBoundingClientRect().bottom>0)morph()},6000);
+    svg.addEventListener('click',()=>{morph();clearInterval(auto);auto=setInterval(morph,6000)});
+    svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();morph()}});
+    const vb=svg.viewBox.baseVal;let raf=0,px=-999,py=-999;
+    const paint=()=>{raf=0;cs.forEach((c,i)=>{if(pos[i][2]<.5)return;const dx=pos[i][0]-px,dy=pos[i][1]-py,d=Math.hypot(dx,dy),R=30;
+      if(d<R){const k=1-d/R,p=k*7/(d||1);c.style.transform=`translate(${dx*p}px,${dy*p}px) scale(${1+k*1.1})`;c.classList.add('hot')}
+      else if(c.classList.contains('hot')){c.style.transform='';c.classList.remove('hot')}})};
+    if(!RM){
+      hero.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();px=(e.clientX-r.left)/r.width*vb.width;py=(e.clientY-r.top)/r.height*vb.height;if(!raf)raf=requestAnimationFrame(paint)});
+      hero.addEventListener('pointerleave',()=>{px=py=-999;if(!raf)raf=requestAnimationFrame(paint)});
+    }
+  }
+
+  /* highlighter sweep on the name */
+  const hl=document.querySelector('.hero h1 em');
+  if(hl){const sweep=()=>{hl.classList.remove('lit');void hl.offsetWidth;hl.classList.add('lit')};
+    setTimeout(sweep,RM?0:1300);if(!RM)hl.closest('h1').addEventListener('mouseenter',sweep)}
+
+  /* SPACE: ASCII starfield + ASCII moon that you travel towards; project tags ride its orbit */
+  const cv=document.getElementById('space'),ctx=cv.getContext('2d');
+  const tags=[...document.querySelectorAll('.tag')];
+  let W=0,Hh=0,dpr=1,stars=[],trail=[],t0=performance.now(),rot=0,last=0,hoverTag=false,orbitA=0;
+  const RAMP=" .,:-=+*#%@";
+  const CR=[[0.6,0.35,0.32],[2.1,-0.25,0.26],[3.4,0.5,0.2],[4.3,-0.55,0.24],[5.2,0.15,0.3],[1.3,-0.7,0.16],[2.9,-0.05,0.14],[5.9,-0.4,0.18],[0.1,0.7,0.15],[3.9,0.1,0.12]];
+  const hash=(x,y)=>{const s=Math.sin(x*12.9898+y*78.233)*43758.5453;return s-Math.floor(s)};
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(W*Hh/5200);stars=[];for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*Hh*1.6,z:.2+Math.random()*.8,c:".'*+."[Math.random()*5|0],p:Math.random()*6.3})};
+  size();addEventListener('resize',()=>{size();draw(performance.now(),true)});
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  const moonState=()=>{
+    const docH=root.scrollHeight-innerHeight,sy=scrollY,q=docH>0?clamp(sy/docH,0,1):0;
+    const hr=hero.getBoundingClientRect(),orr=orbit.getBoundingClientRect();
+    const s=clamp(sy/Math.max(1,hero.offsetHeight*.85),0,1),e=s*s*(3-2*s);
+    const ox=orr.left+orr.width/2,oy=orr.top+orr.height/2,oR=orr.width*.4;
+    const fx=W*(W<860?.78:.84),fy=Hh*.55;
+    const late=clamp((q-.78)/.22,0,1),l2=late*late*(3-2*late);
+    let x=lerp(ox,fx,e),y=lerp(oy,fy,e),R=lerp(oR,Math.min(W,Hh)*.2,e);
+    R=lerp(R,Math.max(W,Hh)*.62,l2);x=lerp(x,W*.82,l2);y=lerp(y,Hh*1.02,l2);
+    const a=lerp(1,.2,e)+(.55-.2)*l2;
+    return {x,y,R,a:clamp(a,.18,1),s:e,q,late:l2,oR,ox,oy,hr};
+  };
+  const drawMoon=(m,time)=>{
+    const {x:cx0,y:cy0,R,a}=m;if(R<4||cy0-R>Hh+40||cy0+R<-40)return;
+    const g=ctx.createRadialGradient(cx0,cy0,R*.6,cx0,cy0,R*1.6);g.addColorStop(0,`rgba(255,225,77,${.10*a})`);g.addColorStop(1,'rgba(255,225,77,0)');
+    ctx.fillStyle=g;ctx.fillRect(cx0-R*1.7,cy0-R*1.7,R*3.4,R*3.4);
+    const maxRows=W<700?44:68,fs=Math.max(7,2*R/maxRows),cw=fs*.6,rows=Math.ceil(2*R/fs),cols=Math.ceil(2*R/cw);
+    ctx.font=`${fs.toFixed(1)}px ui-monospace,Menlo,Consolas,monospace`;ctx.textBaseline='middle';ctx.textAlign='center';
+    const buckets=Array.from({length:RAMP.length},()=>[]);
+    const lx=-.62,ly=-.42,lz=.66;
+    const y0=Math.max(0,Math.floor((-(cy0-R))/fs)),y1=Math.min(rows,Math.ceil((Hh-(cy0-R))/fs));
+    for(let r=y0;r<y1;r++){const ny=((r+.5)*fs-R)/R;if(Math.abs(ny)>1)continue;
+      for(let c=0;c<cols;c++){const nx=((c+.5)*cw-R)/R,d=nx*nx+ny*ny;if(d>1)continue;
+        const nz=Math.sqrt(1-d);let l=nx*lx+ny*ly+nz*lz;l=l<0?0:l;
+        const u=Math.atan2(nx,nz)+rot,v=Math.asin(ny);let dark=0,rim=0;
+        for(const [cu,cv2,cr] of CR){let du=((u-cu)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;du*=Math.cos(v);const dd=Math.hypot(du,v-cv2);
+          if(dd<cr){dark=Math.max(dark,.55*(1-dd/cr)+.12)}else if(dd<cr*1.18){rim=Math.max(rim,.25)}}
+        const n=hash(Math.round(u*40),Math.round(v*40))*.14;
+        l=clamp(l*(1-dark)+rim*l+n*l+(l>0?0:.0),0,1);
+        let k=Math.floor(Math.pow(l,.9)*(RAMP.length-1)+.35);
+        if(l<.04)k=hash(c,r)>.82?1:0;
+        if(k>0)buckets[k].push(cx0-R+(c+.5)*cw,cy0-R+(r+.5)*fs)}}
+    for(let k=1;k<RAMP.length;k++){const b=buckets[k];if(!b.length)continue;const br=k/(RAMP.length-1);
+      ctx.fillStyle=`rgba(${Math.round(lerp(150,255,br))},${Math.round(lerp(140,236,br))},${Math.round(lerp(110,170,br))},${(a*(.35+.65*br)).toFixed(3)})`;
+      const ch=RAMP[k];for(let i=0;i<b.length;i+=2)ctx.fillText(ch,b[i],b[i+1])}
+  };
+  const orbitXY=(m,ang)=>{const rx=Math.min(m.R*1.42,W/2-70),ry=m.R*.42,t=-.2;const ex=Math.cos(ang)*rx,ey=Math.sin(ang)*ry;return [m.x+ex*Math.cos(t)-ey*Math.sin(t),m.y+ex*Math.sin(t)+ey*Math.cos(t),Math.sin(ang)]};
+  const drawOrbit=(m)=>{if(m.s>.98)return;const al=(1-m.s)*.55;ctx.font='12px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<120;i++){const ang=i/120*Math.PI*2,[x,y,z]=orbitXY(m,ang);const behind=z<0&&Math.hypot(x-m.x,y-m.y)<m.R;if(behind)continue;
+      ctx.fillStyle=`rgba(95,212,244,${(al*(z<0?.45:1)).toFixed(3)})`;ctx.fillText(i%2?'·':'.',x,y)}};
+  const draw=(now,force)=>{
+    if(!force&&now-last<(RM?1e9:50))return;last=now;
+    const dt=(now-t0)/1000;if(!RM)rot=dt*.08;
+    ctx.clearRect(0,0,W,Hh);
+    const m=moonState(),sy=scrollY;
+    ctx.font='12px ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const s of stars){const y=((s.y-sy*s.z*.25)%(Hh*1.6)+Hh*1.6)%(Hh*1.6)-Hh*.3;if(y<-10||y>Hh+10)continue;
+      const tw=RM?.7:.45+.55*Math.abs(Math.sin(dt*(.6+s.z)+s.p));ctx.fillStyle=`rgba(220,230,240,${(tw*s.z*.8).toFixed(3)})`;ctx.fillText(s.c,s.x,y)}
+    drawOrbit(m);
+    drawMoon(m,now);
+    // project tags ride the orbit while the hero is on screen
+    if(!hoverTag&&!RM)orbitA+=.0032*Math.max(1,(now-(draw.p||now))/16);draw.p=now;
+    const ors=orbit.getBoundingClientRect();
+    tags.forEach((t,i)=>{const ang=orbitA+i*Math.PI/2,[x,y,z]=orbitXY(m,ang);const w=t.offsetWidth,h=t.offsetHeight;
+      const sc=z<0?.86:1,op=(z<0?.5:1)*(1-m.s);t.style.transform=`translate(${(x-ors.left-w/2).toFixed(1)}px,${(y-ors.top-h/2).toFixed(1)}px) scale(${sc})`;
+      t.style.opacity=op.toFixed(2);t.style.zIndex=z<0?1:3;t.style.pointerEvents=op<.2?'none':'auto'});
+    // pointer star trail
+    for(let i=trail.length-1;i>=0;i--){const p=trail[i],age=(now-p.t)/900;if(age>=1){trail.splice(i,1);continue}
+      ctx.fillStyle=`rgba(255,225,77,${(1-age)*.8})`;ctx.fillText(p.c,p.x,p.y+age*6)}
+    // distance readout + progress
+    const km=Math.round(384400*(1-m.q));distEl.textContent=km.toLocaleString('en-US');bar.style.width=(m.q*100).toFixed(1)+'%';
+  };
+  const distEl=document.getElementById('dist'),bar=document.querySelector('.prog i');
+  tags.forEach(t=>{t.addEventListener('mouseenter',()=>hoverTag=true);t.addEventListener('mouseleave',()=>hoverTag=false);t.addEventListener('focus',()=>hoverTag=true);t.addEventListener('blur',()=>hoverTag=false)});
+  if(fine&&!RM)addEventListener('pointermove',e=>{if(Math.random()<.55)trail.push({x:e.clientX+(Math.random()-.5)*10,y:e.clientY+(Math.random()-.5)*10,t:performance.now(),c:"*+.'"[Math.random()*4|0]})},{passive:true});
+  const loop=now=>{if(!document.hidden)draw(now);requestAnimationFrame(loop)};
+  draw(performance.now(),true);
+  if(RM)addEventListener('scroll',()=>draw(performance.now(),true),{passive:true});else requestAnimationFrame(loop);
+
+  /* rocket flame + easter egg */
+  const rk=document.getElementById('rocket');
+  if(rk){const base=rk.textContent.split('\n'),fl=["  ^^^^ ","  /\\/\\ ","  \\/\\/ ","  '^^' "];let k=0;
+    const set=()=>{const lines=base.slice(0,-1).join('\n');rk.innerHTML='';rk.append(lines+'\n');const s=document.createElement('span');s.className='flm';s.textContent=fl[k++%fl.length];rk.append(s)};
+    set();if(!RM)setInterval(set,160)}
+
+  /* nav active section */
+  const navs=[...document.querySelectorAll('.nav nav a')];
+  if('IntersectionObserver' in window){
+    const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;const key=s.classList.contains('proj')?'work':s.id;navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key))}),{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('#top,#board,#work,.proj,#about,#contact').forEach(s=>sio.observe(s));
+  }
+
+  /* departure board */
+  const board=document.getElementById('board');
+  if(board){
+    const clk=document.getElementById('bclock');
+    const tickC=()=>{const d=new Date();clk.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};tickC();setInterval(tickC,15000);
+    const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./-';
+    const flipGroup=(g,base)=>{const fs=[...g.querySelectorAll('.fl')],v=g.dataset.v;
+      fs.forEach((f,i)=>{const fin=v[i]===' '?' ':v[i];let n=6+Math.floor(Math.random()*8)+i*2;
+        const go=()=>{f.classList.remove('flip');void f.offsetWidth;f.classList.add('flip');if(n--<=0){f.textContent=fin;return}f.textContent=CH[Math.random()*CH.length|0];setTimeout(go,55)};
+        setTimeout(go,base)})};
+    const flipAll=()=>[...board.querySelectorAll('a.brow')].forEach((r,ri)=>r.querySelectorAll('.fg').forEach((g,gi)=>flipGroup(g,ri*160+gi*60)));
+    if(!RM&&'IntersectionObserver' in window){let seen=false;
+      new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;flipAll()}},{threshold:.35}).observe(board.querySelector('.bpanel'));
+      board.querySelectorAll('a.brow').forEach(r=>r.addEventListener('mouseenter',()=>r.querySelectorAll('.c-d .fg').forEach(g=>flipGroup(g,0))));
+    }
+  }
+
+  /* work filter */
+  const fb=[...document.querySelectorAll('.filt button')],cards=[...document.querySelectorAll('.card')],cnt=document.getElementById('cnt');
+  fb.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;let n=0;
+    fb.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    cards.forEach(c=>{const on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on){n++;c.classList.remove('in');c.style.transitionDelay=(n-1)*80+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));setTimeout(()=>c.style.transitionDelay='',1000)}});
+    cnt.textContent=n}));
+
+  /* back to Earth */
+  const top=document.getElementById('totop');
+  addEventListener('scroll',()=>top.classList.toggle('show',scrollY>900),{passive:true});
+
+  /* transmission terminal in the contact band */
+  const term=document.getElementById('term');
+  if(term){
+    const L=[['> SIGNAL FOUND · 384,400 km TRAVELLED',''],['> LANDING SEQUENCE ......... OK',''],['< Communicating with the Moon... )','y'],['>>>>>>>> C0mmun1c@te_M00n!#','y'],['.. .-.. --- ...- . -.-- --- ..-','d'],['> ACCESS GRANTED · 문정서에게 메시지를 보내 주세요','']];
+    const full=()=>{term.innerHTML=L.map(([s,c])=>`<div class="${c}">${s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`).join('')};
+    if(RM||!('IntersectionObserver' in window))full();else{
+      let started=false;new IntersectionObserver(es=>{if(!es[0].isIntersecting||started)return;started=true;let li=0;
+        const next=()=>{if(li>=L.length){term.lastChild&&term.lastChild.classList.add('blk');return}const [s,c]=L[li++];const d=document.createElement('div');d.className=c;term.append(d);let i=0;
+          const iv=setInterval(()=>{d.textContent=s.slice(0,++i);if(i>=s.length){clearInterval(iv);setTimeout(next,220)}},28)};next()},{threshold:.4}).observe(term)}
+  }
+
+  /* custom cursor */
+  if(fine&&!RM){
+    const cur=document.getElementById('cur'),lab=cur.querySelector('b');let x=-200,y=-200,tx=-200,ty=-200,run=false;
+    root.classList.add('cur-on');
+    const lp=()=>{x+=(tx-x)*.22;y+=(ty-y)*.22;cur.style.transform=`translate(${x}px,${y}px)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(lp);else run=false};
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;requestAnimationFrame(lp)}
+      const t=e.target.closest('.gal button,.card,.tag');cur.classList.toggle('show',!!t&&!document.getElementById('lb').classList.contains('on'));
+      if(t)lab.textContent=t.matches('.gal button')?'VIEW':'GO'},{passive:true});
+    document.addEventListener('pointerleave',()=>cur.classList.remove('show'));
+    document.addEventListener('click',()=>cur.classList.remove('show'));
+  }
+
+  /* ERROR 806: type "moon" or click the rocket */
+  const err=document.getElementById('err');let et=0;
+  const error806=()=>{clearTimeout(et);err.classList.add('on');if(!RM){hero.classList.remove('glitch');void hero.offsetWidth;hero.classList.add('glitch')}et=setTimeout(()=>err.classList.remove('on'),3200)};
+  hero.addEventListener('animationend',e=>{if(e.animationName==='gl')hero.classList.remove('glitch')});
+  let buf='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;buf=(buf+(e.key||'')).slice(-4).toLowerCase();if(buf==='moon')error806()});
+  const launch=document.querySelector('.launch');if(launch)launch.addEventListener('click',error806)
+
+  /* swipe in the lightbox */
+  const lb=document.getElementById('lb');let sx=null;
+  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)lb.querySelector(dx<0?'.nx':'.pv').click()});
+}
+
+</script>
+</body>
+</html>
